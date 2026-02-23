@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Pobreza CONEVAL 2008-2018</title>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+      google.charts.load('current', {'packages':['corechart', 'bar']});
+      google.charts.setOnLoadCallback(drawCharts);
+
+      function drawCharts() {
+        // 1. LINE CHART: Evolución Temporal
+        var dataLine = google.visualization.arrayToDataTable([
+          ['Año', 'Pobreza General', 'Pobreza Extrema'],
+          ['2008', 44.4, 11.0],
+          ['2018', 41.9, 7.4]
+        ]);
+        var chartLine = new google.visualization.LineChart(document.getElementById('line_div'));
+        chartLine.draw(dataLine, {title: 'Evolución de la Pobreza (2008-2018)', curveType: 'function', legend: 'bottom'});
+
+        // 2. COLUMN CHART: Carencias Sociales
+        var dataBar = google.visualization.arrayToDataTable([
+          ['Carencia', '2008', '2018'],
+          ['Salud', 38.4, 16.2],
+          ['Educación', 21.9, 16.9],
+          ['Vivienda', 17.7, 11.1]
+        ]);
+        var chartBar = new google.visualization.ColumnChart(document.getElementById('bar_div'));
+        chartBar.draw(dataBar, {title: 'Reducción de Carencias Sociales (%)'});
+
+        // 3. PIE CHART: Distribución de Pobreza 2018
+        var dataPie = google.visualization.arrayToDataTable([
+          ['Categoría', 'Porcentaje'],
+          ['Pobreza Moderada', 34.5],
+          ['Pobreza Extrema', 7.4],
+          ['No Pobres', 58.1]
+        ]);
+        var chartPie = new google.visualization.PieChart(document.getElementById('pie_div'));
+        chartPie.draw(dataPie, {title: 'Composición de la Población (2018)', is3D: true});
+
+        // 4. BAR CHART: Ámbito Rural vs Urbano
+        var dataArea = google.visualization.arrayToDataTable([
+          ['Ámbito', 'Pobreza %', { role: 'style' }],
+          ['Rural', 55.3, '#b87333'],
+          ['Urbano', 37.6, 'silver']
+        ]);
+        var chartArea = new google.visualization.BarChart(document.getElementById('area_div'));
+        chartArea.draw(dataArea, {title: 'Pobreza por Ámbito de Residencia (2018)'});
+
+        // 5. DONUT CHART: Brecha de Género 2018
+        var dataDonut = google.visualization.arrayToDataTable([
+          ['Género', 'Pobreza %'],
+          ['Mujeres', 42.4],
+          ['Hombres', 41.4]
+        ]);
+        var chartDonut = new google.visualization.PieChart(document.getElementById('donut_div'));
+        chartDonut.draw(dataDonut, {title: 'Pobreza por Género (2018)', pieHole: 0.4});
+      }
+    </script>
+    <style>
+        body { font-family: Arial; display: flex; flex-wrap: wrap; justify-content: center; background: #f4f4f4; }
+        .chart { width: 450px; height: 300px; margin: 10px; padding: 15px; background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h1 { width: 100%; text-align: center; color: #333; }
+    </style>
+</head>
+<body>
+    <h1>Reporte Visual: 10 Años de Medición de Pobreza en México</h1>
+    <div id="line_div" class="chart"></div>
+    <div id="bar_div" class="chart"></div>
+    <div id="pie_div" class="chart"></div>
+    <div id="area_div" class="chart"></div>
+    <div id="donut_div" class="chart"></div>
+</body>
+</html>
